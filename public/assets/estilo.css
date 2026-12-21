@@ -1,0 +1,176 @@
+/* Stephanie Santos | marfim, areia, caramelo e cafe */
+@font-face{font-family:Tenor;src:url(fonts/tenor.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --marfim:#fbf7f0; --areia:#eee3d3; --couro:#d9b27c; --caramelo:#94582b; --cafe:#3b261a; --linha:rgba(59,38,26,.2);
+  --margem:clamp(20px,5vw,80px); --bloco:clamp(80px,11vw,160px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfim);color:var(--cafe);font:400 1.0625rem/1.65 Hanken,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Tenor,Optima,sans-serif;font-weight:400;line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,3.8vw,3.25rem)}
+h3{font-size:clamp(1.5rem,2.2vw,2rem)}
+p{margin:0;max-width:60ch;text-wrap:pretty}
+p+p{margin-top:1em}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+strong{font-weight:600}
+:focus-visible{outline:2px solid var(--caramelo);outline-offset:3px}
+.pular{position:absolute;left:-999px}
+.pular:focus{left:12px;top:12px;z-index:99;background:var(--marfim);padding:12px 18px}
+.conteudo{max-width:1280px;margin-inline:auto;padding-inline:var(--margem)}
+.faixa{padding-block:var(--bloco)}
+.areia{background:var(--areia)}
+.botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;background:var(--cafe);color:var(--marfim);border:1px solid var(--cafe);font:500 1rem/1.2 Hanken,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.botao:hover{background:var(--caramelo);border-color:var(--caramelo)}
+.botao.leve{background:transparent;color:inherit}
+.botao.leve:hover{background:var(--cafe);color:var(--marfim);border-color:var(--cafe)}
+.lista li{padding:14px 0;border-top:1px solid var(--linha)}
+.lista li:last-child{border-bottom:1px solid var(--linha)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--marfim);border-bottom:1px solid var(--linha)}
+.topo .conteudo{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.marca{font:400 1.3rem/1 Tenor,Optima,sans-serif;text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:clamp(16px,2.4vw,36px);align-items:center}
+.menu a{text-decoration:none;padding-block:12px;border-bottom:1px solid transparent}
+.menu a:hover,.menu a[aria-current]{border-color:currentColor}
+.abre-menu{display:none}
+
+/* abertura */
+.abertura .conteudo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center;padding-block:20px }
+.abertura h1 b{display:block;font-weight:400;font-size:clamp(2.75rem,6vw,5.25rem);line-height:1.04}
+.abertura h1 span{display:block;margin-top:22px;font:500 clamp(1.125rem,1.5vw,1.3rem)/1.4 Hanken,sans-serif;letter-spacing:0;color:var(--caramelo)}
+.abertura p{margin-top:22px;max-width:46ch;font-size:1.1875rem}
+.abertura img{width:auto;height:min(calc(100svh - 116px),900px);min-height:560px}
+
+/* destaques */
+.destaques{border-block:1px solid var(--linha)}
+.destaques dl{display:grid;grid-template-columns:repeat(6,auto)}
+.destaques dl div{display:flex;flex-direction:column-reverse;gap:8px;padding:32px clamp(12px,1.6vw,24px)}
+.destaques dl div+div{border-left:1px solid var(--linha)}
+.destaques dl div:first-child{padding-left:0}
+.destaques dd{font:400 clamp(1.5rem,2.3vw,2.1rem)/1.1 Tenor,Optima,sans-serif}
+
+/* servicos */
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,128px);margin-top:clamp(40px,6vw,72px)}
+.dupla p{margin:18px 0 28px}
+
+/* portfolio */
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
+.fotos img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:35% 40%}
+
+/* sobre */
+.sobre .conteudo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,8vw,128px);align-items:center}
+.sobre img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.sobre h2{margin-bottom:28px}
+
+/* hobbies */
+.hobbies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
+.hobbies div{padding:28px 0 40px;border-top:1px solid var(--cafe)}
+.hobbies dt{font:400 clamp(1.5rem,2.2vw,2rem)/1.1 Tenor,Optima,sans-serif}
+.hobbies dd{margin-top:12px}
+
+/* bau */
+.bau .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.palco{position:sticky;top:96px}
+.palco p{margin-top:16px}
+.cena{position:relative;height:min(60vh,540px);margin-top:12px;cursor:grab;touch-action:pan-y}
+.cena:active{cursor:grabbing}
+.cena canvas{width:100%;height:100%;display:block}
+.palco .botoes{margin-top:8px}
+.perguntas{padding:0}
+.perguntas.solta{padding:0;margin-top:40px;max-width:860px}
+details{border-top:1px solid var(--linha)}
+details:first-child{border-top:0}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:1.125rem;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--caramelo);border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+details p{padding-bottom:24px}
+
+/* contato */
+.contato .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px)}
+.contato h2+p{margin-top:22px}
+.vias{margin-top:36px}
+.vias div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:14px 0;border-top:1px solid var(--linha)}
+.vias div:last-child{border-bottom:1px solid var(--linha)}
+.vias dd a{overflow-wrap:anywhere}
+form{display:grid;gap:20px;align-content:start}
+label{display:grid;gap:8px;font-weight:600}
+input,select,textarea{width:100%;min-height:52px;padding:13px 14px;border:1px solid var(--cafe);border-radius:0;background:#fff;color:var(--cafe);font:400 1rem/1.5 Hanken,sans-serif}
+textarea{min-height:140px;resize:vertical}
+form small{font-size:.9375rem}
+.erro{color:#9b2c1c;font-weight:600}
+.erro:empty{display:none}
+
+/* paginas internas */
+.capa{background:var(--areia)}
+.capa .grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,6vw,96px);align-items:end}
+.capa .texto{padding-block:clamp(56px,8vw,112px)}
+.capa h1{font-size:clamp(2.5rem,5.2vw,4.5rem);line-height:1.06}
+.capa p{margin-top:24px;font-size:1.1875rem}
+.capa img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;align-self:end}
+.migalhas{font-size:.9375rem;margin-bottom:24px}
+.miolo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,96px)}
+.miolo+.miolo{margin-top:var(--bloco)}
+.passos{counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:64px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--linha)}
+.passos li::before{content:counter(p);font:400 1.9rem/1 Tenor,Optima,sans-serif;color:var(--caramelo)}
+.texto-corrido h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:44px 0 14px}
+.chamada{padding-block:clamp(64px,8vw,112px)}
+.chamada p{margin-top:18px}
+
+/* símbolos das redes */
+.redes{display:flex;flex-wrap:wrap;gap:12px}
+.redes a{display:grid;place-items:center;width:52px;height:52px;border:1px solid currentColor;border-radius:50%;transition:background .2s,color .2s,border-color .2s}
+.redes a:hover{background:var(--cafe);color:var(--marfim);border-color:var(--cafe)}
+.redes svg{width:22px;height:22px}
+.vias div:has(.redes){align-items:center}
+
+/* rodape e aviso */
+footer{background:var(--cafe);color:var(--marfim);padding-block:56px}
+footer .conteudo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 64px}
+footer .marca{font-size:1.7rem}
+footer p{margin-top:10px}
+footer ul:not(.redes){display:grid;gap:4px}
+footer .redes{align-content:start}
+footer .redes a{width:52px;height:52px;padding:0}
+footer .redes a:hover{background:var(--couro);color:var(--cafe);border-color:var(--couro)}
+footer ul:not(.redes) a{display:inline-block;padding:8px 0}
+.aviso{position:fixed;inset:auto 16px 16px;z-index:30;max-width:560px;background:var(--marfim);color:var(--cafe);padding:22px 24px;border:1px solid var(--cafe);box-shadow:0 12px 32px rgba(38,12,20,.3)}
+.aviso .botoes{margin-top:16px}
+.aviso .botao{min-height:46px}
+[hidden]{display:none!important}
+
+@media(max-width:860px){
+  .abre-menu{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:none;border:1px solid var(--cafe);border-radius:2px;color:inherit;font:600 1rem Hanken,sans-serif;cursor:pointer}
+  .topo .conteudo{flex-wrap:wrap;gap:0 16px;min-height:64px}
+  .js .menu{display:none}
+  .menu,.js .menu.aberto{display:grid;gap:0;width:100%;padding-bottom:12px}
+  .menu a{border-top:1px solid var(--linha);border-bottom:0;padding-block:13px}
+  .abertura .conteudo{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:0;padding-bottom:56px}
+  .abertura picture{order:-1;margin-inline:calc(var(--margem)*-1)}
+  .abertura img{width:100%;height:auto;min-height:0}
+  .destaques dl{grid-template-columns:1fr 1fr}
+  .destaques dd{font-size:1.75rem}
+  .destaques dl div{padding:24px 0}
+  .destaques dl div+div{border-left:0}
+  .destaques dl div:nth-child(n+3){border-top:1px solid var(--linha)}
+  .dupla,.sobre .conteudo,.bau .grade,.contato .grade,.capa .grade,.miolo{grid-template-columns:minmax(0,1fr)}
+  .hobbies{grid-template-columns:1fr 1fr}
+  .fotos{grid-template-columns:1fr 1fr}
+  .palco{position:static}
+  .cena{height:380px}
+  .capa .texto{padding-bottom:0}
+  .capa img{aspect-ratio:1;object-position:50% 20%}
+}
+@media(max-width:480px){.hobbies{grid-template-columns:1fr}.hobbies div{padding:22px 0 28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.titulo-simples{font-size:clamp(2.4rem,5vw,4rem)}
+.seguida{padding-top:0}
+.miolo p+.lista,.miolo .lista+p{margin-top:24px}
+.capa>.texto{padding-inline:max(var(--margem),calc((100vw - 1320px)/2 + var(--margem)))}
