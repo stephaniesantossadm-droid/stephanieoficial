@@ -8,7 +8,7 @@ Site de Stephanie Santos, modelo comercial e criadora UGC em Goiânia.
 - `render.yaml` configura a hospedagem e os cabeçalhos de segurança.
 
 ## Google
-- Analytics: coloque o ID `G-...` em `GA4_ID`, no topo de `gerar.py`, e gere de novo. Só mede quem aceita o aviso.
+- Analytics: o ID fica na constante `GA` em `public/assets/site.js`. Só mede quem aceita o aviso.
 - Search Console: verifique o domínio por registro TXT na Cloudflare e envie `https://stephanieoficial.com.br/sitemap.xml`.
 
 Eventos medidos: `contato_whatsapp`, `contato_email`, `visita_rede_social`, `abriu_pergunta`.

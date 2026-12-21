@@ -11,7 +11,6 @@ from pathlib import Path
 
 # ---------- dados que mudam ----------
 DOMINIO = "https://stephanieoficial.com.br"
-GA4_ID = ""            # cole aqui o ID do Google Analytics, ex.: G-XXXXXXXXXX
 GOOGLE_VERIFICACAO = ""  # cole aqui o código do Search Console, se usar a verificação por meta tag
 FONE, FONE_TXT = "5564992621585", "(64) 99262-1585"
 EMAIL = "stephaniesantossadm@gmail.com"
@@ -144,8 +143,6 @@ def pagina(pag, titulo, desc, corpo, grafo, scripts="", indexa=True):
 <meta property="og:image" content="{DOMINIO}/assets/img/compartilhar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Stephanie Santos, modelo comercial e criadora UGC em Goiânia">
 <meta name="twitter:card" content="summary_large_image">
 """
-    if GA4_ID and not PREVIA:
-        cab += f'<meta name="ga4-id" content="{GA4_ID}">\n'
     if GOOGLE_VERIFICACAO:
         cab += f'<meta name="google-site-verification" content="{GOOGLE_VERIFICACAO}">\n'
     html = cab + f"""<link rel="icon" href="{r}assets/img/icone.svg" type="image/svg+xml">
