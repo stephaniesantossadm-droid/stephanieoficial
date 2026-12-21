@@ -13,7 +13,8 @@ abre?.addEventListener('click', () => {
 menu?.addEventListener('click', (e) => { if (e.target.closest('a') && menu.classList.contains('aberto')) abre.click(); });
 
 /* Google Analytics 4: nada é carregado antes do "Aceitar" */
-const GA = meta('ga4-id'), CHAVE = 'consentimento-medicao';
+const NO_AR = /(^|\.)stephanieoficial\.(com\.br|onrender\.com)$/.test(location.hostname);
+const GA = NO_AR ? 'G-HRLK2GFRGV' : '', CHAVE = 'consentimento-medicao';
 const guarda = { le() { try { return localStorage.getItem(CHAVE); } catch { return null; } }, poe(v) { try { localStorage.setItem(CHAVE, v); } catch {} } };
 let ligado = false;
 function mede(nome, dados = {}) { if (ligado) window.gtag('event', nome, dados); }
